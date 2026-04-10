@@ -1,0 +1,122 @@
+/* ── Global reset & design tokens ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #1a1210;
+  --bg-card: rgba(30, 22, 18, 0.72);
+  --bg-card-solid: #221a15;
+  --bg-card-hover: rgba(40, 30, 22, 0.85);
+  --bg-input: rgba(15, 10, 8, 0.6);
+  --bg-glass: rgba(45, 32, 22, 0.45);
+
+  --border-glass: rgba(255, 180, 100, 0.12);
+  --border-subtle: rgba(255, 180, 100, 0.06);
+  --border-accent: rgba(255, 120, 50, 0.3);
+
+  --text-primary: #f5ebe0;
+  --text-secondary: rgba(245, 235, 224, 0.55);
+  --text-muted: rgba(245, 235, 224, 0.35);
+  --text-accent: #ff8c42;
+
+  --accent: #e8572a;
+  --accent-hover: #ff6b3d;
+  --accent-glow: rgba(232, 87, 42, 0.35);
+
+  --safe: #2ecc71;
+  --safe-bg: rgba(46, 204, 113, 0.12);
+  --safe-border: rgba(46, 204, 113, 0.25);
+  --safe-text: #5defa0;
+
+  --sus: #e8a838;
+  --sus-bg: rgba(232, 168, 56, 0.12);
+  --sus-border: rgba(232, 168, 56, 0.25);
+  --sus-text: #f0c060;
+
+  --mal: #e24b4a;
+  --mal-bg: rgba(226, 75, 74, 0.12);
+  --mal-border: rgba(226, 75, 74, 0.25);
+  --mal-text: #ff7b7b;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 40px rgba(232, 87, 42, 0.08);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  overflow-x: hidden;
+}
+
+/* Full-screen atmospheric background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('/bg-city.png') center/cover no-repeat;
+  opacity: 0.35;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(232, 87, 42, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(255, 140, 66, 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(26, 18, 16, 0.4) 0%, rgba(26, 18, 16, 0.95) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  text-align: left;
+  border: none;
+  display: block;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 180, 100, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 180, 100, 0.25); }
+
+/* Selection */
+::selection {
+  background: rgba(232, 87, 42, 0.3);
+  color: var(--text-primary);
+}
